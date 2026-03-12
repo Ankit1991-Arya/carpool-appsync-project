@@ -1,0 +1,31 @@
+type User {
+  id: ID!
+  name: String
+  role: String
+  rating: Float
+}
+
+type Ride {
+  id: ID!
+  driverId: ID!
+  source: String
+  destination: String
+  availableSeats: Int
+}
+
+type Booking {
+  id: ID!
+  rideId: ID!
+  userId: ID!
+  status: String
+}
+
+type Query {
+  getUser(id: ID!): User
+  searchRides(source: String!, destination: String!): [Ride]
+}
+
+type Mutation {
+  createRide(source: String!, destination: String!, seats: Int!): Ride
+  bookRide(rideId: ID!): Booking
+}
